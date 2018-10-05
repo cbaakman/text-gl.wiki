@@ -55,7 +55,7 @@ ImageFont *pImageFont = MakeImageFont(fontData, style);
 Once an image font is created, it's glyph images and style can no longer be changed.
 
 ## Creating a GL Texture Font
-Glyph images need to be converted to textures, in order to render text in OpenGL. To do so however, A valid OpenGl context is needed. How this is created varies per platform. Here's an example.
+Glyph images need to be converted to textures, in order to render text in OpenGL. To do so however, A valid OpenGL context is needed. How this is created varies per platform. Here's an example.
 
 ```
 #include <text-gl/tex.h>
