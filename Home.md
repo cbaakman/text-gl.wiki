@@ -11,7 +11,7 @@ Used variables are:
 * horiz-adv-x: the character horizontal coordinate incrementation, either per glyph or for the whole font
 * horiz-origin-x: the character horizontal bearing, either per glyph or for the whole font
 * horiz-origin-y: the character vertical bearing, either per glyph or for the whole font
-* hkern k,g1/u1, g2/u2: the horizontal kerning values, can be single character combo's or group combo's (kerning by class)
+* hkern k, g1/u1, g2/u2: the horizontal kerning combinations, can be single character combo's or group combo's (kerning by class)
 
 Text GL currently assumes that glyphs are positioned in horizontal lines, from left to right. So Arabic or Chinese texts are not supported.
 
