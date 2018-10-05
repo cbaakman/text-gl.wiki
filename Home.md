@@ -82,7 +82,7 @@ class TextRenderer: public GLTextLeftToRightIterator
     size_t i;
     for (i = 0; i < 4; i++)
     {
-      glTexCoord(quad.vertices[i].tx, quad.vertices[i].ty);
+      glTexCoord2f(quad.vertices[i].tx, quad.vertices[i].ty);
       glVertex2f(quad.vertices[i].x, quad.vertices[i].ty);
     }
   }
