@@ -22,7 +22,7 @@ Parsing only requires a single function, but that function needs a [C++ istream]
 ```
 #include <iostream>
 #include <fstream>
-#include <text-gl/text.h>
+#include <text-gl/font.h>
 
 using namespace TextGL;
 
@@ -36,3 +36,41 @@ if (!is.good())
 ParseSVGFontData(is, fontData);
 ```
 
+## Generating an Image Font
+Font data alone cannot be rendered in OpenGL. The next step is to rasterize the glyphs and create an image font. This also requires you to set the font style:
+
+```
+#include <text-gl/image.h>
+
+FontStyle style;
+style.size = 32.0;
+style.strokeWidth = 2.0;
+style.fillColor = {1.0, 1.0, 1.0, 1.0};
+style.strokeColor = {0.0, 0.0, 0.0, 1.0};
+style.lineJoin = LINEJOIN_MITER;
+style.lineCap = LINECAP_SQUARE;
+
+ImageFont *pImageFont = MakeImageFont(fontData, style);
+```
+Once an image font is created, it's glyph images and style can no longer be changed.
+
+## Creating a GL Texture Font
+Glyph images need to be converted to textures, in order to render text in OpenGL. To do so however, A valid OpenGl context is needed. How this is created varies per platform. Here's an example.
+
+```
+#include <text-gl/tex.h>
+
+GLContext context = CreateGLContext(canvas);  // This is platform specific!
+
+GLTextureFont *pTextureFont = MakeGLTextureFont(pImageFont);
+```
+
+## Deleting
+Once you are done with your fonts, you must delete them:
+```
+DestroyGLTextureFont(pTextureFont);
+
+DestroyGLContext(context);  // This is platform specific!
+
+DestroyImageFont(pImageFont);
+```
