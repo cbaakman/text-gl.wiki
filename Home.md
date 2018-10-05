@@ -104,7 +104,7 @@ Text GL allows you to override a text iterator class. 'IterateText' calls the fu
 'OnGlyph' takes three arguments:
 * The actual character.
 * The glyph quad that needs to be rendered, containing four vertex points and a texture.
-* Details about the text position: start character number (0, 1, 2, ..); end character number position; baseline y value; start and end x value
+* Details about the text position: start character number (0, 1, 2, ..); end character number; baseline y value; start and end x value
 
 Of coarse the iterator class can be used for other things than rendering glyphs alone. You can do anything on a per-character of per-glyph basis.
 
