@@ -65,8 +65,51 @@ GLContext context = CreateGLContext(canvas);  // This is platform specific!
 GLTextureFont *pTextureFont = MakeGLTextureFont(pImageFont);
 ```
 
+## Iterating over Text
+Text GL doesn't completely implement text rendering. It simply provides the user with the tools to do so himself. For example to render a line of text:
+
+```
+#include <text-gl/text.h>
+
+const int8_t text[] = "\'Ж\' is a cyrillic character."
+
+class TextRenderer: public GLTextLeftToRightIterator
+{
+  void OnGlyph(const UTF8Char c, const GlyphQuad &quad, const TextSelectionDetails &details)
+  {
+    glBindTexture(quad.texture);
+
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+      glTexCoord(quad.vertices[i].tx, quad.vertices[i].ty);
+      glVertex2f(quad.vertices[i].x, quad.vertices[i].ty);
+    }
+  }
+};
+
+TextRenderer renderer;
+
+TextParams params;
+params.startX = 0.0f;
+params.startY = 0.0f;
+params.maxWidth = 600.0f;
+params.lineSpacing = 40.0f;
+params.align = TEXTALIGN_LEFT;
+
+renderer.IterateText(pTextureFont, text, params);
+```
+
+Text GL allows you to override a text iterator class. 'IterateText' calls the function 'OnGlyph' for every glyph that needs to be shown. (one way or another)
+'OnGlyph' takes three arguments:
+* The actual character.
+* The glyph quad that needs to be rendered, containing four vertex points and a texture.
+* Details about the text position: start character number (0, 1, 2, ..); end character number position; baseline y value; start and end x value
+
+Of coarse the iterator class can be used for other things than rendering glyphs alone. You can do anything on a per-character of per-glyph basis.
+
 ## Deleting
-Once you are done with your fonts, you must delete them:
+Once you are done with your fonts, you must delete them. Be sure to delete the GL texture font before you delete the GL context:
 ```
 DestroyGLTextureFont(pTextureFont);
 
